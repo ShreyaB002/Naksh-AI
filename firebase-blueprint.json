@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Core learner profile and progression stats (non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "level": { "type": "integer" },
+        "achievements": { "type": "array" },
+        "onboardingCompleted": { "type": "boolean" },
+        "preferredMode": { "type": "string", "enum": ["learning", "adventure"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "xp", "streak", "lastActiveDate", "level", "achievements", "onboardingCompleted", "preferredMode", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for user email and account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "DiscoveryProfile": {
+      "title": "DiscoveryProfile",
+      "description": "Learner academic background, ambitions, availability, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "educationalBackground": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 160 },
+        "specialization": { "type": "string", "maxLength": 160 },
+        "academicYear": { "type": "string", "maxLength": 80 },
+        "existingSkills": { "type": "array" },
+        "interests": { "type": "array" },
+        "favouriteSubjects": { "type": "array" },
+        "careerAmbitions": { "type": "string", "maxLength": 600 },
+        "targetSkills": { "type": "array" },
+        "previousCourses": { "type": "array" },
+        "learningPreferences": { "type": "string", "maxLength": 300 },
+        "dailyHours": { "type": "number" },
+        "commitments": { "type": "string", "maxLength": 600 },
+        "targetDeadline": { "type": "string", "maxLength": 60 },
+        "conversationSummary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "educationalBackground", "degree", "specialization", "academicYear", "existingSkills", "interests", "favouriteSubjects", "careerAmbitions", "targetSkills", "previousCourses", "learningPreferences", "dailyHours", "commitments", "targetDeadline", "conversationSummary", "createdAt", "updatedAt"]
+    },
+    "FeasibilityAnalysis": {
+      "title": "FeasibilityAnalysis",
+      "description": "AI feasibility assessment and cross-disciplinary application map.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetSkill": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fitLevel": { "type": "string", "enum": ["Strong Alignment", "High-Potential Pivot", "Cross-Disciplinary Advantage"] },
+        "suitabilitySummary": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "transferableSkills": { "type": "array" },
+        "careerApplications": { "type": "array" },
+        "missingPrerequisites": { "type": "array" },
+        "estimatedWeeks": { "type": "integer" },
+        "estimatedHours": { "type": "integer" },
+        "alternativeRecommendations": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "targetSkill", "fitLevel", "suitabilitySummary", "transferableSkills", "careerApplications", "missingPrerequisites", "estimatedWeeks", "estimatedHours", "alternativeRecommendations", "createdAt", "updatedAt"]
+    },
+    "LearningRoadmap": {
+      "title": "LearningRoadmap",
+      "description": "Structured personalized learning roadmap with phases, modules, and certifications.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "targetSkill": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["active", "completed", "paused"] },
+        "progressPercent": { "type": "integer" },
+        "phases": { "type": "array" },
+        "certifications": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "targetSkill", "summary", "status", "progressPercent", "phases", "certifications", "createdAt", "updatedAt"]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "Tracked external course resource and learner enrollment status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "officialUrl": { "type": "string", "minLength": 8, "maxLength": 600 },
+        "isFree": { "type": "boolean" },
+        "priceInfo": { "type": "string", "maxLength": 120 },
+        "duration": { "type": "string", "maxLength": 80 },
+        "difficulty": { "type": "string", "maxLength": 60 },
+        "hasCertificate": { "type": "boolean" },
+        "prerequisites": { "type": "array" },
+        "status": { "type": "string", "enum": ["interested", "enrolled", "in_progress", "completed"] },
+        "roadmapId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "courseId", "title", "provider", "officialUrl", "isFree", "priceInfo", "duration", "difficulty", "hasCertificate", "prerequisites", "status", "roadmapId", "createdAt", "updatedAt"]
+    },
+    "ScheduleTask": {
+      "title": "ScheduleTask",
+      "description": "Scheduled study, revision, break, or project milestone session.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "taskType": { "type": "string", "enum": ["study", "revision", "project", "break", "assessment", "deadline"] },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "endTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "durationMinutes": { "type": "integer" },
+        "roadmapId": { "type": "string", "maxLength": 128 },
+        "moduleId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "completed", "rescheduled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "taskType", "date", "startTime", "endTime", "durationMinutes", "roadmapId", "moduleId", "status", "createdAt", "updatedAt"]
+    },
+    "QuestProgress": {
+      "title": "QuestProgress",
+      "description": "Adventure Mode quest completion and cosmic node reward record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "skillGalaxy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "moduleId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "xpReward": { "type": "integer" },
+        "status": { "type": "string", "enum": ["available", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "skillGalaxy", "moduleId", "xpReward", "status", "createdAt", "updatedAt"]
+    },
+    "LokProgression": {
+      "title": "LokProgression",
+      "description": "Learner 3D universe progression, evolution stage, powers, companions, constellations, and defeated bosses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "evolutionStage": { "type": "string", "enum": ["ANVESHAK", "SADHAK", "YODDHA", "DHANURDHAR", "ARJUN"] },
+        "unlockedPowers": { "type": "array" },
+        "unlockedCompanions": { "type": "array" },
+        "activeCompanion": { "type": "string", "maxLength": 60 },
+        "activeOutfit": { "type": "string", "maxLength": 80 },
+        "completedConstellations": { "type": "array" },
+        "defeatedBosses": { "type": "array" },
+        "illuminatedStars": { "type": "array" },
+        "college": { "type": "string", "maxLength": 160 },
+        "friends": { "type": "array" },
+        "dailyQuestsCompleted": { "type": "integer" },
+        "weeklyQuestsCompleted": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "evolutionStage", "unlockedPowers", "unlockedCompanions", "activeCompanion", "activeOutfit", "completedConstellations", "defeatedBosses", "illuminatedStars", "college", "friends", "dailyQuestsCompleted", "weeklyQuestsCompleted", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII achievement ranking entry for global and college leaderboards.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "college": { "type": "string", "maxLength": 160 },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "evolutionStage": { "type": "string", "enum": ["ANVESHAK", "SADHAK", "YODDHA", "DHANURDHAR", "ARJUN"] },
+        "constellationsCount": { "type": "integer" },
+        "bossesDefeated": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "achievementScore": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "college", "xp", "level", "evolutionStage", "constellationsCount", "bossesDefeated", "streak", "achievementScore", "updatedAt"]
+    },
+    "TeamChallenge": {
+      "title": "TeamChallenge",
+      "description": "Shared weekly team learning challenge for collaborative competitions.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "domain": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "weekKey": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "targetAchievements": { "type": "integer" },
+        "currentProgress": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "array" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "domain", "weekKey", "targetAchievements", "currentProgress", "memberUids", "memberNames", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AssessmentRecord": {
+      "title": "AssessmentRecord",
+      "description": "Verified assessment attempt with score, pass status, weak topics, and recorded mistakes.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roadmapId": { "type": "string", "maxLength": 128 },
+        "moduleId": { "type": "string", "maxLength": 128 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "assessmentType": { "type": "string", "enum": ["diagnostic", "module_quiz", "boss_battle", "reassessment"] },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "weakTopics": { "type": "array" },
+        "mistakes": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "roadmapId", "moduleId", "topic", "assessmentType", "score", "totalQuestions", "correctCount", "passed", "weakTopics", "mistakes", "createdAt", "updatedAt"]
+    },
+    "XpTransaction": {
+      "title": "XpTransaction",
+      "description": "Auditable XP reward ledger entry tied to genuine learning actions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "source": { "type": "string", "enum": ["discovery", "feasibility", "roadmap", "module", "assessment", "course", "task", "quest", "boss"] },
+        "amount": { "type": "integer" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "roadmapId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "source", "amount", "description", "roadmapId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII learner profile, XP, streak, achievements, and mode preference."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII (email) accessible strictly by the account owner."
+    },
+    "/users/{userId}/discoveryProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/DiscoveryProfile" },
+      "description": "Learner educational background, skills, ambitions, and timetable constraints."
+    },
+    "/users/{userId}/feasibilityAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/FeasibilityAnalysis" },
+      "description": "Saved skill feasibility and cross-disciplinary career analyses."
+    },
+    "/users/{userId}/roadmaps/{roadmapId}": {
+      "schema": { "$ref": "#/entities/LearningRoadmap" },
+      "description": "Personalized learning roadmaps with phases, modules, and progress."
+    },
+    "/users/{userId}/courseEnrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/CourseEnrollment" },
+      "description": "User-tracked global courses and enrollment statuses."
+    },
+    "/users/{userId}/scheduleTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/ScheduleTask" },
+      "description": "Personalized study timetable tasks, milestones, and revision sessions."
+    },
+    "/users/{userId}/quests/{questId}": {
+      "schema": { "$ref": "#/entities/QuestProgress" },
+      "description": "Adventure mode quests and earned XP records."
+    },
+    "/users/{userId}/lokState/{stateId}": {
+      "schema": { "$ref": "#/entities/LokProgression" },
+      "description": "NAKSH LOK evolution stage, powers, companions, stars, constellations, and bosses."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentRecord" },
+      "description": "Verified assessment results, scores, weak topics, and adaptive tracking."
+    },
+    "/users/{userId}/xpTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/XpTransaction" },
+      "description": "Chronological XP ledger for analytics and progression audits."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII achievement leaderboard for global, college, and friend rankings."
+    },
+    "/teamChallenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/TeamChallenge" },
+      "description": "Weekly collaborative team challenges."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "NAKSH AI",
+  "description": "AI-powered personalized learning path generator, skill feasibility analyzer, global course discovery, and cosmic learning adventure. Discover. Learn. Evolve.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
